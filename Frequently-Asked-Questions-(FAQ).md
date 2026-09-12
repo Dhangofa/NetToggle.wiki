@@ -57,6 +57,9 @@ A: This means the underlying shell command failed to execute properly. Open the 
 **Q: The app says "Auto SIM detection failed", what should I do?**<br>
 A: On some custom ROMs or highly modified manufacturer software, Android cannot accurately report which SIM is actively being used for data. If you see this warning, simply select **SIM 1** or **SIM 2** manually under the Target SIM card.
 
+**Q: Does NetToggle support 5G Ultra Wideband (UW / UC)?**<br>
+A: Yes. Setting the mode to 5G Only (NR) or Pref 5G (NR/LTE) enables full access to mid-band (C-Band) and mmWave frequencies. Your carrier and baseband modem will automatically prioritize Ultra Wideband whenever it is in range.
+
 ---
 
 ### 💬 Support
