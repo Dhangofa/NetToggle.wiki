@@ -21,19 +21,6 @@ A: Ensure that you have actually allowed NetToggle within the Shizuku app. Open 
 ---
 
 ### 📶 Network Modes
-**Q: What is the exact difference between "4G Only" (LTE only) and "Preferred 4G"?**
-*   **4G Only (`LTE only`):** Locks the modem strictly to a 4G connection. If you lose 4G signal, your phone will drop service completely rather than switching to 3G or 2G.
-*   **Preferred 4G:** Tells the modem to prioritize 4G LTE, but authorizes it to seamlessly fall back to 3G or 2G if the 4G signal is weak, keeping you connected.
-
-**Q: Why can't I make or receive phone calls when using "4G Only" or "5G Only"?**<br>
-A: When you lock your device to 4G or 5G only, you disable the ability for the phone to fall back to legacy 3G/2G networks for voice calls. To make calls on 4G/5G, your carrier and device must support and have **VoLTE** (Voice over LTE) or **VoNR** (Voice over NR) actively provisioned and enabled. If calls are dropping, switch back to a "Preferred" mode.
-
-**Q: Why isn't there a "Preferred 2G" option?**<br>
-A: At the hardware level, Android modems do not support a "Preferred 2G" state that falls back *upward* to 3G or 4G. Modems naturally camp on the highest available generation. To restrict your phone to 2G, you must use the **2G Only** mode.
-
-**Q: Why are some modes (like "5G Only" or "2G Only") disabled or greyed out in the app?**<br>
-A: NetToggle dynamically checks your device hardware and current carrier configuration. If your phone's hardware does not support 5G, or if your carrier has permanently shut down their 2G/3G networks (e.g., US Carriers, Jio India, Telstra Australia), the app automatically disables those options to prevent you from selecting a mode that would result in a total loss of service.
-
 **Q: Does NetToggle support 5G Ultra Wideband (UW / UC)?**<br>
 A: Yes. Setting the mode to 5G Only (NR) or Pref 5G (NR/LTE) enables full access to mid-band (C-Band) and mmWave frequencies. Your carrier and baseband modem will automatically prioritize Ultra Wideband whenever it is in range.
 
@@ -88,9 +75,19 @@ A:
 * **5G Only:** Phone calls require **VoNR (Voice over New Radio)** and a fully provisioned 5G Standalone network. On NSA networks, calls will fail because 2G/3G/4G CSFB and VoLTE fallbacks are blocked.
 * **Prefer 5G / Prefer 4G:** Phone calls are 100% safe and will seamlessly route through VoNR, VoLTE, or legacy 3G/2G as supported by the carrier.
 
+**Q: Why can't I make or receive phone calls when using "4G Only" or "5G Only"?**<br>
+A: When you lock your device to 4G or 5G only, you disable the ability for the phone to fall back to legacy 3G/2G networks for voice calls. To make calls on 4G/5G, your carrier and device must support and have **VoLTE** (Voice over LTE) or **VoNR** (Voice over NR) actively provisioned and enabled. If calls are dropping, switch back to a "Preferred" mode.
+
 **Q: Can NetToggle damage my SIM card or modem hardware?**<br>
 
 A: **No.** NetToggle communicates directly with Android's official Telephony subsystem (`ITelephony` / `SubscriptionManager` / `RadioAccessFamily`) using standard system APIs and commands. It applies standard radio preferences that are built into Android's core telephony stack without modifying device firmware, baseband partitions, or hardware limits.
+
+
+**Q: Why isn't there a "Preferred 2G" option?**<br>
+A: At the hardware level, Android modems do not support a "Preferred 2G" state that falls back *upward* to 3G or 4G. Modems naturally camp on the highest available generation. To restrict your phone to 2G, you must use the **2G Only** mode.
+
+**Q: Why are some modes (like "5G Only" or "2G Only") disabled or greyed out in the app?**<br>
+A: NetToggle dynamically checks your device hardware and current carrier configuration. If your phone's hardware does not support 5G, or if your carrier has permanently shut down their 2G/3G networks (e.g., US Carriers, Jio India, Telstra Australia), the app automatically disables those options to prevent you from selecting a mode that would result in a total loss of service.
 
 ---
 
