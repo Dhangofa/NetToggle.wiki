@@ -34,6 +34,64 @@ A: At the hardware level, Android modems do not support a "Preferred 2G" state t
 **Q: Why are some modes (like "5G Only" or "2G Only") disabled or greyed out in the app?**<br>
 A: NetToggle dynamically checks your device hardware and current carrier configuration. If your phone's hardware does not support 5G, or if your carrier has permanently shut down their 2G/3G networks (e.g., US Carriers, Jio India, Telstra Australia), the app automatically disables those options to prevent you from selecting a mode that would result in a total loss of service.
 
+**Q: Does NetToggle support 5G Ultra Wideband (UW / UC)?**<br>
+A: Yes. Setting the mode to 5G Only (NR) or Pref 5G (NR/LTE) enables full access to mid-band (C-Band) and mmWave frequencies. Your carrier and baseband modem will automatically prioritize Ultra Wideband whenever it is in range.
+
+
+**Q: What is the difference between 5G SA (Standalone) and 5G NSA (Non-Standalone)?**<br>
+
+A: 5G NSA (Non-Standalone / Dual Connectivity):
+  * In NSA mode, the modem uses **LTE (4G) as the anchor and signaling backbone** while attaching to a **5G NR (New Radio)** carrier as a high-speed secondary data channel (a mechanism known as **EN-DC** / *E-UTRA-NR Dual Connectivity*).
+  * Calls (VoLTE), initial network registration, and handovers go through LTE, while active downloads and uploads can utilize 5G bandwidth.
+  * **Most commercial carrier deployments today (including Verizon 5G Ultra Wideband, AT&T 5G+, and many international networks) operate primarily on 5G NSA.**
+
+5G SA (Standalone):
+  * In SA mode, the device communicates **strictly and exclusively with the 5G Core network (5GC)** without needing an LTE anchor band.
+  * Calls require **VoNR (Voice over New Radio)** support, and the tower must broadcast a dedicated Standalone 5G signal.
+
+
+**Q: Why does selecting "5G Only" completely drop my mobile connection or act like data is turned off?**<br>
+
+A: When you force **"5G Only"**, NetToggle instructs the cellular modem to disable 4G/3G/2G radio access technologies entirely and search **exclusively for 5G Standalone (5G SA)** towers.
+
+Your connection drops to "No Service" or disconnected state if:
+1. **Your carrier uses 5G NSA in your area:** In NSA mode, the modem *must* connect to 4G LTE first to establish the 5G data link. Because LTE is disabled in "5G Only" mode, the phone cannot connect to the tower.
+2. **Your SIM card or plan is not provisioned for 5G SA / VoNR:** Even if the tower supports SA, carriers often restrict SA access to specific SIM plans.
+3. **Your device firmware limits 5G SA:** OEM firmware (such as Samsung CSC or regional carrier locks) may disable SA on specific networks.
+
+> **Tip:** If your carrier uses 5G NSA (or you want 5G Ultra Wideband / 5G+ without dropped calls), use **"Prefer 5G"** instead of "5G Only".
+
+
+**Q: What is the difference between each Network Mode in NetToggle?**<br>
+A: 
+| Mode | What It Does Under the Hood | Best For |
+| :--- | :--- | :--- |
+| **Prefer 5G** *(5G / LTE / 3G / 2G)* | Allows 5G NSA (EN-DC), 5G SA, 4G LTE, and legacy fallback. Actively requests 5G/UW/5G+ when available while retaining LTE anchoring. | **Recommended for daily 5G use, 5G Ultra Wideband, and reliable calls/data.** |
+| **5G Only** *(NR Only)* | Forces the modem to connect **strictly to 5G Standalone (5G SA)**. All 4G LTE, 3G, and 2G radio bands are disabled. | Pure 5G SA networks (e.g., T-Mobile SA, Jio 5G True5G, specialized 5G private networks). |
+| **Prefer 4G** *(LTE / 3G / 2G)* | Disables 5G modems entirely while keeping 4G LTE, 3G, and 2G active. | **Battery saving**, reducing phone heat, or avoiding unstable/flickering 5G fringe areas. |
+| **4G Only** *(LTE Only)* | Locks the modem to LTE. Drops connection if 4G signal is lost instead of degrading to 3G/2G. | Ensuring high-speed data without falling back to slow 2G/3G in weak signal pockets. Requires VoLTE for phone calls. |
+| **Prefer 3G** *(3G / 2G)* | Disables 4G and 5G; allows UMTS/HSPA/GSM connections. | Ultra-low bandwidth or legacy 3G network testing. |
+| **2G Only** *(GSM / EDGE Only)* | Locks to basic 2G cellular network. | Extreme battery conservation, emergency standby, or basic voice/SMS where 2G is still active. |
+
+
+**Q: Why does the 5G UW (Ultra Wideband) / 5G+ icon appear and disappear even when I am near a tower?**<br>
+
+A: This is a standard network battery-saving feature called **SCG Release (Secondary Cell Group release)**:
+1. When your phone is idle (e.g., browsing a static page or in standby), the tower and device release the high-frequency 5G NR carrier to prevent overheating and conserve battery, showing the standard **5G** or **LTE** indicator.
+2. As soon as a high-bandwidth task starts (streaming video, running a speed test, downloading a file), the network immediately attaches the Ultra Wideband ($n77$ C-band or $n260/n261$ mmWave) secondary carrier, and the **5G UW / 5G+** icon appears.
+3. Setting **"Prefer 5G"** in NetToggle helps keep the modem prioritized for 5G aggregation whenever data demand arises.
+
+
+**Q: Will I still receive incoming phone calls when using "4G Only" or "5G Only"?**<br>
+A: 
+* **4G Only:** Phone calls will work as long as **VoLTE (Voice over LTE)** is enabled and supported by your carrier. If VoLTE is unsupported or disabled, incoming/outgoing calls will fail because the phone cannot fall back to 3G/2G for voice.
+* **5G Only:** Phone calls require **VoNR (Voice over New Radio)** and a fully provisioned 5G Standalone network. On NSA networks, calls will fail because 2G/3G/4G CSFB and VoLTE fallbacks are blocked.
+* **Prefer 5G / Prefer 4G:** Phone calls are 100% safe and will seamlessly route through VoNR, VoLTE, or legacy 3G/2G as supported by the carrier.
+
+**Q: Can NetToggle damage my SIM card or modem hardware?**<br>
+
+A: **No.** NetToggle communicates directly with Android's official Telephony subsystem (`ITelephony` / `SubscriptionManager` / `RadioAccessFamily`) using standard system APIs and commands. It applies standard radio preferences that are built into Android's core telephony stack without modifying device firmware, baseband partitions, or hardware limits.
+
 ---
 
 ### 📱 Features & UI
@@ -56,9 +114,6 @@ A: This means the underlying shell command failed to execute properly. Open the 
 
 **Q: The app says "Auto SIM detection failed", what should I do?**<br>
 A: On some custom ROMs or highly modified manufacturer software, Android cannot accurately report which SIM is actively being used for data. If you see this warning, simply select **SIM 1** or **SIM 2** manually under the Target SIM card.
-
-**Q: Does NetToggle support 5G Ultra Wideband (UW / UC)?**<br>
-A: Yes. Setting the mode to 5G Only (NR) or Pref 5G (NR/LTE) enables full access to mid-band (C-Band) and mmWave frequencies. Your carrier and baseband modem will automatically prioritize Ultra Wideband whenever it is in range.
 
 ---
 
