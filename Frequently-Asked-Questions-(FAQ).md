@@ -507,12 +507,12 @@ NetToggle’s internal shortcuts are not affected.
 
 Supported values correspond to NetToggle’s network modes, such as:
 
-- `5G_ONLY`
-- `4G_ONLY`
-- `PREF_5G`
-- `PREF_4G`
-- `PREF_3G`
-- `2G_ONLY`
+- `5G` (or `5G_ONLY`) 
+- `4G` (or `4G_ONLY`, `LTE`)
+- `PREF_5G` (or `PREFERRED_5G`)
+- `PREF_4G` (or `PREFERRED_4G`)
+- `PREF_3G` (or `PREFERRED_3G`)
+- `2G` (or `2G_ONLY`)
 
 Use the command preview or copied broadcast specification shown in the Automate tab to avoid spelling errors.
 
